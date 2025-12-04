@@ -1,0 +1,659 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{upchiapas}{RGB}{231,89,38}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=pythonstyle}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Proyecto Final - Practica 2},
+    pdfpagemode=FullScreen,
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Practica 2 - Analizador Lexico}
+\lhead{Lenguajes y Automatas}
+\rfoot{Pagina \thepage}
+
+\begin{document}
+
+% ============================================
+% PORTADA
+% ============================================
+\begin{titlepage}
+    \centering
+    
+    \vspace*{2cm}
+    
+    {\Huge\bfseries Proyecto Final -\\[0.3cm] Practica 2\par}
+    
+    \vspace{0.5cm}
+    {\Large Analizador Lexico para Palabras Validas en Espanol\par}
+    
+    \vspace{2cm}
+    
+    \begin{tcolorbox}[colback=white,colframe=black,width=12cm,arc=0mm,boxrule=1pt]
+        \textbf{DOCENTE: ALEJANDRO DOMINGUEZ LOPEZ}\\
+        \textbf{MATERIA: LENGUAJES Y AUTOMATAS}\\[0.5cm]
+        
+        \textbf{INTEGRANTES:}\\[0.2cm]
+        JESUS IMANOL CASTILLO AVENDANO - 233287\\
+        MIGUEL ANGEL GUTIERREZ GOMEZ - 233382\\
+        NEFTHALI STEFAN CONTRERAS DE LA ROSA - 232694
+    \end{tcolorbox}
+    
+    \vfill
+    
+    \begin{tikzpicture}
+        \fill[upchiapas] (0,0) rectangle (15,2);
+        \node[white] at (7.5,1.3) {\Large\bfseries Ingenieria en Software 7C};
+        \node[white] at (7.5,0.7) {\small UNIVERSIDAD POLITECNICA DE CHIAPAS (UPMCH)};
+    \end{tikzpicture}
+    
+    \vspace{1cm}
+    
+    {\large Diciembre 2025\par}
+\end{titlepage}
+
+% ============================================
+% TABLA DE CONTENIDOS
+% ============================================
+\tableofcontents
+\newpage
+
+% ============================================
+% INTRODUCCION
+% ============================================
+\section{Introduccion}
+
+El analisis lexico es la primera fase del proceso de compilacion de un lenguaje de programacion o del procesamiento de lenguaje natural. Consiste en leer una secuencia de caracteres (codigo fuente o texto) y agruparlos en unidades significativas llamadas \textbf{tokens} o \textbf{lexemas}.
+
+Este proyecto implementa un analizador lexico especializado para el idioma espanol, capaz de:
+
+\begin{itemize}
+    \item Tokenizar texto en espanol respetando sus caracteristicas especiales (n, acentos)
+    \item Validar palabras contra un diccionario de 1000 palabras mas frecuentes del espanol
+    \item Identificar diferentes tipos de tokens: palabras validas, errores ortograficos, digitos y puntuacion
+    \item Generar estadisticas sobre el texto analizado
+\end{itemize}
+
+El programa esta desarrollado en Python y utiliza expresiones regulares para el reconocimiento de patrones, junto con estructuras de datos eficientes (HashSet) para busquedas en tiempo constante.
+
+% ============================================
+% MARCO TEORICO
+% ============================================
+\section{Marco Teorico}
+
+\subsection{Analisis Lexico}
+
+El analisis lexico es el proceso de convertir una secuencia de caracteres en una secuencia de tokens. Un \textbf{token} es una cadena de caracteres con un significado colectivo identificado: una palabra, un operador, un identificador, etc.
+
+\subsection{Expresiones Regulares}
+
+Las expresiones regulares (ER) son patrones que describen conjuntos de cadenas de caracteres. Son fundamentales en el analisis lexico para definir los patrones de tokens validos.
+
+\textbf{Ejemplos de ER utilizadas en este proyecto:}
+
+\begin{itemize}
+    \item \texttt{[a-z]+}: Palabras del alfabeto espanol
+    \item \texttt{[.,;:?!]}: Signos de puntuacion
+    \item \texttt{\textbackslash d+}: Digitos numericos
+\end{itemize}
+
+\subsection{Automatas Finitos Deterministas (AFD)}
+
+Un AFD es un modelo matematico de computacion que consiste en:
+\begin{itemize}
+    \item Un conjunto finito de estados
+    \item Un alfabeto de entrada
+    \item Una funcion de transicion
+    \item Un estado inicial
+    \item Un conjunto de estados finales
+\end{itemize}
+
+Nuestro analizador simula un AFD para clasificar tokens segun reglas predefinidas.
+
+\subsection{Estructuras de Datos: HashSet}
+
+Un HashSet (conjunto hash) es una estructura de datos que:
+\begin{itemize}
+    \item Almacena elementos unicos
+    \item Permite busqueda en tiempo \textbf{O(1)} promedio
+    \item Utiliza funciones hash para indexacion rapida
+\end{itemize}
+
+\textbf{Comparacion de eficiencia:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Estructura} & \textbf{Busqueda} & \textbf{Insercion} & \textbf{Memoria} \\
+\midrule
+HashSet & O(1) & O(1) & Optima \\
+Lista & O(n) & O(1) & Desperdiciada \\
+Arbol Binario & O(log n) & O(log n) & Mayor overhead \\
+\bottomrule
+\end{tabular}
+\caption{Comparacion de estructuras de datos}
+\end{table}
+
+% ============================================
+% DESARROLLO
+% ============================================
+\section{Desarrollo del Proyecto}
+
+\subsection{Arquitectura del Sistema}
+
+El sistema esta compuesto por los siguientes modulos:
+
+\begin{enumerate}
+    \item \textbf{Cargador de Diccionario}: Lee y almacena palabras validas
+    \item \textbf{Tokenizador}: Divide el texto en unidades lexicas
+    \item \textbf{Clasificador}: Determina el tipo de cada token
+    \item \textbf{Generador de Reportes}: Produce salidas formateadas
+\end{enumerate}
+
+\subsection{FASE I: Preparacion del Entorno}
+
+\subsubsection{Creacion del Diccionario}
+
+Se utilizo el archivo \texttt{las-mil-palabras-mas-frecuentes.csv} con \textbf{1000 palabras} mas frecuentes del espanol, incluyendo:
+
+\begin{itemize}
+    \item Articulos: el, la, los, las, un, una
+    \item Pronombres: yo, tu, el, ella, nosotros
+    \item Verbos: ser, estar, tener, hacer, poder
+    \item Sustantivos: perro, casa, computadora, dia
+    \item Adjetivos: grande, pequeno, nuevo, viejo
+    \item Preposiciones: de, a, en, con, por, para
+\end{itemize}
+
+\subsubsection{Definicion de Patrones Lexicos}
+
+Se definieron tres expresiones regulares principales:
+
+\begin{lstlisting}[language=Python, caption=Expresiones Regulares Definidas]
+# ER_PALABRA_BASICA: Alfabeto espanol completo
+self.ER_PALABRA_BASICA = re.compile(r'^[a-z]+$', re.IGNORECASE)
+
+# ER_PUNTUACION: Signos comunes incluidos en espanol
+self.ER_PUNTUACION = re.compile(r'^[.,;:?!]$')
+
+# ER_DIGITO: Numeros enteros
+self.ER_DIGITO = re.compile(r'^\d+$')
+\end{lstlisting}
+
+\subsection{FASE II: Implementacion del Analizador}
+
+\subsubsection{Carga del Diccionario con HashSet}
+
+\begin{lstlisting}[language=Python, caption=Carga del Diccionario desde CSV]
+def cargar_diccionario(self, archivo_diccionario):
+    diccionario = set()  # HashSet para O(1)
+    
+    with open(archivo_diccionario, 'r', encoding='utf-8') as archivo:
+        next(archivo)  # Saltar encabezados
+        for linea in archivo:
+            partes = linea.strip().split(',')
+            if len(partes) >= 3:
+                # Columnas: Numero, Frecuencia, Alfabetico
+                if partes[1]: diccionario.add(partes[1].lower())
+                if partes[2]: diccionario.add(partes[2].lower())
+    
+    return diccionario
+\end{lstlisting}
+
+\textbf{Justificacion del HashSet:}
+\begin{itemize}
+    \item Busqueda en tiempo constante O(1)
+    \item Para 1000 palabras, busqueda instantanea vs 500 comparaciones promedio en lista
+    \item Memoria: $\sim$60KB vs $\sim$55KB en lista (overhead minimo del 10\%)
+\end{itemize}
+
+\subsubsection{Tokenizacion del Texto}
+
+\begin{lstlisting}[language=Python, caption=Funcion de Tokenizacion]
+def tokenizar(self, texto):
+    # Patron que separa palabras, numeros y puntuacion
+    patron = r'[a-z]+|\d+|[.,;:?!]'
+    tokens = re.findall(patron, texto, re.IGNORECASE)
+    return tokens
+\end{lstlisting}
+
+\subsubsection{Clasificacion de Tokens (Simulacion de AFD)}
+
+\begin{lstlisting}[language=Python, caption=Clasificador de Tokens]
+def clasificar_token(self, token):
+    token_lower = token.lower()
+    
+    # Estado 1: Verificar diccionario
+    if token_lower in self.diccionario:  # O(1)
+        return "PALABRA_VALIDA_ESPANOL"
+    
+    # Estado 2: Verificar puntuacion
+    if self.ER_PUNTUACION.match(token):
+        return "PUNTUACION"
+    
+    # Estado 3: Verificar digito
+    if self.ER_DIGITO.match(token):
+        return "DIGITO"
+    
+    # Estado 4: Error ortografico
+    return "ERROR_ORTOGRAFICO"
+\end{lstlisting}
+
+\textbf{Diagrama del AFD simulado:}
+
+\begin{center}
+\begin{tikzpicture}[node distance=2.5cm, auto]
+    \node[circle, draw] (inicio) {Inicio};
+    \node[circle, draw, right of=inicio] (dict) {Dict};
+    \node[circle, draw, right of=dict] (punt) {Punt};
+    \node[circle, draw, right of=punt] (dig) {Dig};
+    \node[circle, draw, below of=dict] (error) {Error};
+    
+    \draw[->] (inicio) -- node {token} (dict);
+    \draw[->] (dict) -- node[above] {no} (punt);
+    \draw[->] (punt) -- node[above] {no} (dig);
+    \draw[->] (dig) -- node[right] {no} (error);
+    
+    \node[above of=dict, yshift=-0.7cm] {\small En dict?};
+    \node[above of=punt, yshift=-0.7cm] {\small Punt?};
+    \node[above of=dig, yshift=-0.7cm] {\small Dig?};
+\end{tikzpicture}
+\end{center}
+
+\subsection{FASE III: Generacion de Resultados}
+
+El sistema genera dos tipos de salidas:
+
+\begin{enumerate}
+    \item \textbf{Salida en consola}: Visualizacion inmediata de resultados
+    \item \textbf{Archivo de texto}: \texttt{tokens\_salida.txt} con formato tabular
+\end{enumerate}
+
+% ============================================
+% PRUEBAS Y RESULTADOS
+% ============================================
+\section{Pruebas y Resultados}
+
+\subsection{Texto de Prueba}
+
+\begin{quote}
+\textit{``El perro corrio 3 veses acia la kasa. ?tenemos computadoras?''}
+\end{quote}
+
+Este texto fue disenado para incluir:
+\begin{itemize}
+    \item Palabras validas esperadas: el, la, tenemos
+    \item Errores ortograficos intencionales: corrio (corrio), veses (veces), acia (hacia), kasa (casa)
+    \item Palabras no frecuentes: perro, computadoras (no estan en las 1000 mas frecuentes)
+    \item Digitos: 3
+    \item Puntuacion espanola: . ? ?
+\end{itemize}
+
+\subsection{Resultados Obtenidos}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Tipo de Token} & \textbf{Lexema} \\
+\midrule
+PALABRA\_VALIDA\_ESPANOL & el \\
+ERROR\_ORTOGRAFICO & perro \\
+ERROR\_ORTOGRAFICO & corrio \\
+DIGITO & 3 \\
+ERROR\_ORTOGRAFICO & veses \\
+ERROR\_ORTOGRAFICO & acia \\
+PALABRA\_VALIDA\_ESPANOL & la \\
+ERROR\_ORTOGRAFICO & kasa \\
+PUNTUACION & . \\
+PUNTUACION & ? \\
+PALABRA\_VALIDA\_ESPANOL & tenemos \\
+ERROR\_ORTOGRAFICO & computadoras \\
+PUNTUACION & ? \\
+\bottomrule
+\end{tabular}
+\caption{Tokens identificados en el texto de prueba}
+\end{table}
+
+\subsection{Estadisticas del Analisis}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Categoria} & \textbf{Cantidad} \\
+\midrule
+Total de tokens & 13 \\
+Palabras validas & 3 \\
+Errores ortograficos & 6 \\
+Digitos & 1 \\
+Puntuacion & 3 \\
+\midrule
+Precision del diccionario & 23.08\% \\
+Tasa de errores & 46.15\% \\
+\bottomrule
+\end{tabular}
+\caption{Estadisticas del analisis lexico}
+\end{table}
+
+\subsection{Analisis de Eficiencia}
+
+\textbf{Complejidad Temporal:}
+\begin{itemize}
+    \item Carga de diccionario: O(n) donde n = 1000 palabras
+    \item Tokenizacion: O(m) donde m = longitud del texto
+    \item Clasificacion por token: O(1) promedio (HashSet)
+    \item \textbf{Total}: O(n + m) = Lineal
+\end{itemize}
+
+\textbf{Complejidad Espacial:}
+\begin{itemize}
+    \item Diccionario: O(n) = $\sim$60 KB
+    \item Tokens: O(t) donde t = numero de tokens
+    \item \textbf{Total}: O(n + t) = Lineal
+\end{itemize}
+
+% ============================================
+% CODIGO FUENTE
+% ============================================
+\section{Codigo Fuente Principal}
+
+\subsection{Clase AnalizadorLexico}
+
+A continuacion se presenta el codigo fuente principal del analizador:
+
+\begin{lstlisting}[language=Python, caption=Clase Principal del Analizador]
+class AnalizadorLexico:
+    def __init__(self, archivo_diccionario):
+        self.diccionario = self.cargar_diccionario(archivo_diccionario)
+        
+        # Expresiones Regulares
+        self.ER_PALABRA_BASICA = re.compile(r'^[a-z]+$', re.IGNORECASE)
+        self.ER_PUNTUACION = re.compile(r'^[.,;:?!]$')
+        self.ER_DIGITO = re.compile(r'^\d+$')
+    
+    def analizar_texto(self, texto):
+        # Preprocesamiento
+        texto_normalizado = self.normalizar_texto(texto)
+        
+        # Tokenizacion
+        tokens = self.tokenizar(texto_normalizado)
+        
+        # Clasificacion
+        resultados = []
+        for token in tokens:
+            tipo_token = self.clasificar_token(token)
+            resultados.append((tipo_token, token))
+        
+        return resultados
+\end{lstlisting}
+
+% ============================================
+% REPOSITORIO
+% ============================================
+\section{Repositorio y Archivos}
+
+\subsection{Repositorio GitHub}
+
+El codigo fuente completo del proyecto esta disponible en:
+
+\begin{center}
+\url{https://github.com/jesus-imanol/analizador_lexico_p2.git}
+\end{center}
+
+\subsection{Estructura de Archivos}
+
+\begin{verbatim}
+proyecto_2/
+|
++-- venv/                           # Entorno virtual
++-- analizador_lexico.py            # Programa principal
++-- las-mil-palabras-mas-frecuentes.csv  # Base datos (1000 palabras)
++-- texto_entrada.txt               # Archivo de prueba
++-- tokens_salida.txt               # Resultados del analisis
++-- README.md                       # Documentacion
++-- main.tex                        # Este informe
++-- descripcion_practica2.tex       # Descripcion original
+\end{verbatim}
+
+% ============================================
+% MANUAL DE USUARIO
+% ============================================
+\section{Manual de Usuario}
+
+\subsection{Requisitos del Sistema}
+
+\begin{itemize}
+    \item Python 3.7 o superior
+    \item Sistema operativo: Windows, Linux o macOS
+    \item Memoria RAM: 100 MB minimo
+\end{itemize}
+
+\subsection{Instalacion}
+
+\textbf{Paso 1:} Clonar el repositorio
+\begin{verbatim}
+git clone https://github.com/jesus-imanol/analizador_lexico_p2.git
+cd analizador_lexico_p2
+\end{verbatim}
+
+\textbf{Paso 2:} Crear entorno virtual (opcional)
+\begin{verbatim}
+python -m venv venv
+venv\Scripts\activate  # Windows
+source venv/bin/activate  # Linux/Mac
+\end{verbatim}
+
+\subsection{Ejecucion del Programa}
+
+\begin{verbatim}
+python analizador_lexico.py
+\end{verbatim}
+
+\subsection{Personalizacion}
+
+Para analizar un texto diferente, editar el archivo \texttt{texto\_entrada.txt} con el contenido deseado.
+
+El diccionario CSV contiene las 1000 palabras mas frecuentes del espanol segun analisis de corpus linguisticos.
+
+% ============================================
+% CONCLUSIONES
+% ============================================
+\section{Conclusiones}
+
+\subsection{Logros Alcanzados}
+
+\begin{enumerate}
+    \item \textbf{Implementacion exitosa}: Se desarrollo un analizador lexico completamente funcional para el idioma espanol.
+    
+    \item \textbf{Eficiencia comprobada}: El uso de HashSet permitio busquedas en tiempo constante O(1), verificando la eficiencia teorica en la practica.
+    
+    \item \textbf{Soporte completo de espanol}: El sistema maneja correctamente caracteres especiales (n, acentos) propios del idioma.
+    
+    \item \textbf{Deteccion de errores}: El analizador identifica con precision errores ortograficos en el texto de entrada.
+\end{enumerate}
+
+\subsection{Aprendizajes}
+
+\begin{itemize}
+    \item Comprension profunda del proceso de analisis lexico como primera fase de compilacion
+    \item Aplicacion practica de expresiones regulares para reconocimiento de patrones
+    \item Importancia de elegir estructuras de datos eficientes (HashSet vs Lista)
+    \item Simulacion de automatas finitos deterministas en codigo imperativo
+\end{itemize}
+
+\subsection{Limitaciones Identificadas}
+
+\begin{enumerate}
+    \item El diccionario actual contiene 1000 palabras frecuentes, lo que puede generar falsos positivos en palabras correctas pero poco comunes
+    \item No se implemento correccion ortografica (sugerencias)
+    \item No distingue entre diferentes formas de una misma palabra (plural, conjugaciones)
+    \item No realiza analisis sintactico o semantico
+\end{enumerate}
+
+\subsection{Trabajo Futuro}
+
+\textbf{Mejoras propuestas:}
+
+\begin{itemize}
+    \item \textbf{Diccionario expandido}: Aumentar a 50,000+ palabras usando bases de datos de la RAE
+    \item \textbf{Correccion ortografica}: Implementar distancia de Levenshtein para sugerencias
+    \item \textbf{Lematizacion}: Reducir palabras a su forma base (corrio a correr)
+    \item \textbf{Analisis morfologico}: Identificar prefijos, sufijos, raices
+    \item \textbf{POS Tagging}: Etiquetar partes de la oracion (sustantivo, verbo, adjetivo)
+    \item \textbf{Interfaz grafica}: Desarrollar GUI para uso interactivo
+\end{itemize}
+
+\subsection{Reflexion Final}
+
+Este proyecto demuestra que los conceptos teoricos de lenguajes formales y automatas tienen aplicaciones practicas directas en el procesamiento de lenguaje natural. El analisis lexico es fundamental no solo en compiladores, sino tambien en correctores ortograficos, motores de busqueda, sistemas de traduccion automatica y muchas otras aplicaciones de PLN (Procesamiento de Lenguaje Natural).
+
+La implementacion en Python permitio un desarrollo agil y codigo legible, mientras que el uso de estructuras de datos apropiadas garantizo eficiencia computacional. Este balance entre simplicidad y rendimiento es crucial en el diseno de software profesional.
+
+% ============================================
+% REFERENCIAS
+% ============================================
+\section{Referencias}
+
+\begin{enumerate}
+    \item Aho, A. V., Lam, M. S., Sethi, R., \& Ullman, J. D. (2006). \textit{Compilers: Principles, Techniques, and Tools} (2nd ed.). Pearson Education.
+    
+    \item Hopcroft, J. E., Motwani, R., \& Ullman, J. D. (2006). \textit{Introduction to Automata Theory, Languages, and Computation} (3rd ed.). Pearson.
+    
+    \item Friedl, J. E. F. (2006). \textit{Mastering Regular Expressions} (3rd ed.). O'Reilly Media.
+    
+    \item Python Software Foundation. (2024). \textit{Python 3.12 Documentation}. \url{https://docs.python.org/3/}
+    
+    \item Real Academia Espanola. (2024). \textit{Diccionario de la lengua espanola}. \url{https://www.rae.es/}
+    
+    \item Cormen, T. H., Leiserson, C. E., Rivest, R. L., \& Stein, C. (2009). \textit{Introduction to Algorithms} (3rd ed.). MIT Press.
+\end{enumerate}
+
+% ============================================
+% APENDICES
+% ============================================
+\appendix
+
+\section{Expresiones Regulares Completas}
+
+\subsection{Patron de Palabra Espanola}
+
+\texttt{r'\^{}[a-z]+\$'}
+
+\textbf{Explicacion:}
+\begin{itemize}
+    \item \texttt{\^{}}: Inicio de cadena
+    \item \texttt{[a-z]}: Letras minusculas a-z
+    \item \texttt{+}: Una o mas ocurrencias
+    \item \texttt{\$}: Fin de cadena
+\end{itemize}
+
+\subsection{Patron de Tokenizacion}
+
+\texttt{r'[a-z]+|\textbackslash d+|[.,;:?!]'}
+
+\textbf{Componentes:}
+\begin{itemize}
+    \item \texttt{[a-z]+}: Palabras espanolas
+    \item \texttt{|}: Operador OR
+    \item \texttt{\textbackslash d+}: Uno o mas digitos
+    \item \texttt{|}: Operador OR
+    \item \texttt{[.,;:?!]}: Signos de puntuacion
+\end{itemize}
+
+\section{Salida Completa del Programa}
+
+\begin{verbatim}
+============================================================
+ANALIZADOR LEXICO PARA ESPANOL
+Universidad Politecnica de Chiapas
+Lenguajes y Automatas - Practica 2
+============================================================
+
+Diccionario cargado exitosamente: 1000 palabras
+Texto de entrada cargado desde: texto_entrada.txt
+  Contenido: "El perro corrio 3 veses acia la kasa. ?tenemos computadoras?"
+
+Analizando texto...
+
+============================================================
+ANALISIS LEXICO - TOKENS IDENTIFICADOS
+============================================================
+
+TIPO DE TOKEN                  LEXEMA
+------------------------------------------------------------
+PALABRA_VALIDA_ESPANOL         el
+ERROR_ORTOGRAFICO              perro
+ERROR_ORTOGRAFICO              corrio
+DIGITO                         3
+ERROR_ORTOGRAFICO              veses
+ERROR_ORTOGRAFICO              acia
+PALABRA_VALIDA_ESPANOL         la
+ERROR_ORTOGRAFICO              kasa
+PUNTUACION                     .
+PUNTUACION                     ?
+PALABRA_VALIDA_ESPANOL         tenemos
+ERROR_ORTOGRAFICO              computadoras
+PUNTUACION                     ?
+
+============================================================
+ESTADISTICAS:
+  Total de tokens: 13
+  Palabras validas: 3
+  Errores ortograficos: 6
+  Digitos: 1
+  Puntuacion: 3
+============================================================
+
+Resultados guardados en: tokens_salida.txt
+
+Analisis completado exitosamente
+\end{verbatim}
+
+\end{document}

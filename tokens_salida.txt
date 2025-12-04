@@ -5,7 +5,7 @@ ANÁLISIS LÉXICO - TOKENS IDENTIFICADOS
 TIPO DE TOKEN                  LEXEMA              
 ------------------------------------------------------------
 PALABRA_VALIDA_ESPANOL         el                  
-PALABRA_VALIDA_ESPANOL         perro               
+ERROR_ORTOGRAFICO              perro               
 ERROR_ORTOGRAFICO              corrio              
 DIGITO                         3                   
 ERROR_ORTOGRAFICO              veses               
@@ -15,14 +15,14 @@ ERROR_ORTOGRAFICO              kasa
 PUNTUACION                     .                   
 PUNTUACION                     ¿                   
 PALABRA_VALIDA_ESPANOL         tenemos             
-PALABRA_VALIDA_ESPANOL         computadoras        
+ERROR_ORTOGRAFICO              computadoras        
 PUNTUACION                     ?                   
 
 ============================================================
 ESTADÍSTICAS:
   Total de tokens: 13
-  Palabras válidas: 5
-  Errores ortográficos: 4
+  Palabras válidas: 3
+  Errores ortográficos: 6
   Dígitos: 1
   Puntuación: 3
 ============================================================

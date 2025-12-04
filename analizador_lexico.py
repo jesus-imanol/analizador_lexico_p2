@@ -41,12 +41,12 @@ class AnalizadorLexico:
     
     def cargar_diccionario(self, archivo_diccionario):
         """
-        Carga el diccionario desde un archivo y lo almacena en un HashSet (conjunto).
+        Carga el diccionario desde un archivo CSV y lo almacena en un HashSet (conjunto).
         
         Utiliza un HashSet para búsqueda en tiempo constante O(1).
         
         Args:
-            archivo_diccionario: Ruta del archivo con palabras válidas
+            archivo_diccionario: Ruta del archivo CSV con palabras válidas
             
         Returns:
             set: Conjunto (HashSet) con todas las palabras del diccionario
@@ -55,10 +55,20 @@ class AnalizadorLexico:
         
         try:
             with open(archivo_diccionario, 'r', encoding='utf-8') as archivo:
+                # Saltar la primera línea (encabezados)
+                next(archivo)
+                
                 for linea in archivo:
-                    palabra = linea.strip().lower()
-                    if palabra:  # Ignorar líneas vacías
-                        diccionario.add(palabra)
+                    # El CSV tiene formato: Número,Frecuencia,Alfabético
+                    # Tomamos las columnas Frecuencia y Alfabético
+                    partes = linea.strip().split(',')
+                    if len(partes) >= 3:
+                        # Agregar palabra de la columna "Frecuencia" (índice 1)
+                        if partes[1]:
+                            diccionario.add(partes[1].lower())
+                        # Agregar palabra de la columna "Alfabético" (índice 2)
+                        if partes[2]:
+                            diccionario.add(partes[2].lower())
             
             print(f"✓ Diccionario cargado exitosamente: {len(diccionario)} palabras")
             
@@ -238,7 +248,7 @@ def main():
     print("=" * 60 + "\n")
     
     # Archivos de entrada y salida
-    archivo_diccionario = "diccionario_espanol.txt"
+    archivo_diccionario = "las-mil-palabras-mas-frecuentes.csv"
     archivo_entrada = "texto_entrada.txt"
     archivo_salida = "tokens_salida.txt"
     
