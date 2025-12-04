@@ -1,0 +1,121 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\title{\textbf{Proyecto Final: Práctica 2}\\Analizador Léxico para Palabras Válidas en Español}
+\author{Universidad Politécnica de Chiapas \\ UP Chiapas – IDS \\ LENGUAJES Y AUTÓMATAS}
+\date{Cuatrimestre 7 \\ Fecha límite: 5 de diciembre del 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Objetivo General}
+Desarrollar un programa que simule la primera fase del análisis léxico para un idioma natural (español), utilizando una base de datos de palabras válidas y reglas específicas para identificar, clasificar y manejar errores en un texto de entrada.
+
+\section*{Conceptos Clave}
+\begin{itemize}
+    \item \textbf{Tokenización:} Proceso de dividir la entrada en unidades lógicas (palabras, signos de puntuación).
+    \item \textbf{Expresiones Regulares (ER):} Para definir patrones de palabras y caracteres especiales del español (ñ, acentos).
+    \item \textbf{Eficiencia de Búsqueda:} Uso de estructuras de datos rápidas para la consulta del diccionario.
+\end{itemize}
+
+\section*{Herramientas}
+\begin{itemize}
+    \item \textbf{Lenguaje:} Python (recomendado), Java, C++, u otro.
+    \item \textbf{Archivos de Entrada:}
+    \begin{itemize}
+        \item \texttt{diccionario\_espanol.txt} (Base de datos de palabras válidas).
+        \item \texttt{texto\_entrada.txt} (Texto largo de prueba con errores).
+    \end{itemize}
+\end{itemize}
+
+\hrule
+\vspace{0.5cm}
+
+\section{FASE I: Preparación del Entorno y Reglas Léxicas}
+
+\subsection{Tarea 1.1: Creación del Diccionario Base}
+Crear un archivo \texttt{diccionario\_espanol.csv} que contenga al menos 1000 palabras comunes en español (minúsculas y acentos). Se proporciona el archivo base de la RAE.
+
+\subsection{Tarea 1.2: Definición de Patrones Léxicos}
+Defina las Expresiones Regulares (ER) para los siguientes tokens:
+
+\begin{enumerate}
+    \item \textbf{ER\_PALABRA\_BASICA:} Letras minúsculas del alfabeto español (a-z, ñ, vocales acentuadas).
+    \item \textbf{ER\_PUNTUACION:} Signos comunes (. , ; : ¿ ? ¡ !).
+    \item \textbf{ER\_DIGITO:} Cualquier número.
+\end{enumerate}
+
+\section{FASE II: Desarrollo del Analizador Léxico}
+
+\subsection{Tarea 2.1: Carga y Estructura de Datos}
+\begin{enumerate}
+    \item Función para leer \texttt{diccionario\_espanol.txt}.
+    \item Almacenar en estructura eficiente: \textbf{Hash Set} (Conjunto).
+    \begin{quote}
+        \small \textit{Nota: Un HashSet permite búsqueda en tiempo constante $O(1)$.}
+    \end{quote}
+\end{enumerate}
+
+\subsection{Tarea 2.2: Implementación de la Función Tokenizador}
+Función \texttt{analizar\_texto(texto\_entrada)}:
+\begin{enumerate}
+    \item \textbf{Preprocesamiento:} Normalizar a minúsculas y separar lexemas (conservando puntuación).
+    \item \textbf{Bucle de Validación:}
+    \begin{itemize}
+        \item \textbf{Paso A (Diccionario):} Si existe en HashSet $\rightarrow$ PALABRA\_VALIDA\_ESPANOL.
+        \item \textbf{Paso B (Puntuación):} Si coincide con ER $\rightarrow$ PUNTUACION.
+        \item \textbf{Paso C (Dígito):} Si coincide con ER $\rightarrow$ DIGITO.
+        \item \textbf{Paso D (Error):} Si no coincide $\rightarrow$ ERROR\_ORTOGRAFICO.
+    \end{itemize}
+\end{enumerate}
+
+\section{FASE III: Salida y Verificación}
+
+\subsection{Tarea 3.1: Prueba con Texto de Entrada}
+\textbf{Texto de prueba:} "El perro corrio 3 veses acia la kasa. ?`tenemos computadoras?"
+
+\textbf{Salida Esperada:}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Tipo de Token} & \textbf{Lexema} \\
+\midrule
+PALABRA\_VALIDA\_ESPANOL & el \\
+PALABRA\_VALIDA\_ESPANOL & perro \\
+ERROR\_ORTOGRAFICO & corrio \\
+DIGITO & 3 \\
+ERROR\_ORTOGRAFICO & veses \\
+PUNTUACION & . \\
+ERROR\_ORTOGRAFICO & acia \\
+PALABRA\_VALIDA\_ESPANOL & la \\
+ERROR\_ORTOGRAFICO & kasa \\
+PUNTUACION & . \\
+PUNTUACION & ¿ \\
+PALABRA\_VALIDA\_ESPANOL & tenemos \\
+PALABRA\_VALIDA\_ESPANOL & computadoras \\
+PUNTUACION & ? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Documentación y Entrega}
+El reporte debe incluir:
+\begin{enumerate}
+    \item Portada.
+    \item Código fuente o enlace a GitHub.
+    \item Descripción de las RegEx utilizadas.
+    \item Archivo \texttt{tokens\_salida.txt}.
+    \item Informe sobre la justificación del uso de Hash Set (Eficiencia) y simulación del AFD.
+    \item Conclusiones.
+\end{enumerate}
+
+\end{document}
