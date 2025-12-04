@@ -33,8 +33,8 @@ class AnalizadorLexico:
         # ER_PALABRA_BASICA: letras minúsculas del alfabeto español (a-z, ñ, vocales acentuadas)
         self.ER_PALABRA_BASICA = re.compile(r'^[a-záéíóúñü]+$', re.IGNORECASE)
         
-        # ER_PUNTUACION: signos comunes (. , ; : ¿ ? ¡ !)
-        self.ER_PUNTUACION = re.compile(r'^[.,;:¿?¡!]$')
+        # ER_PUNTUACION: signos comunes (. , ; : ¿ ? ¡ ! ( ) [ ] { })
+        self.ER_PUNTUACION = re.compile(r'^[.,;:¿?¡!()\[\]{}]$')
         
         # ER_DIGITO: cualquier número
         self.ER_DIGITO = re.compile(r'^\d+$')
@@ -101,7 +101,7 @@ class AnalizadorLexico:
         """
         # Patrón que separa palabras, números y signos de puntuación
         # Mantiene las palabras con acentos y ñ, números, y signos de puntuación
-        patron = r'[a-záéíóúñü]+|\d+|[.,;:¿?¡!]'
+        patron = r'[a-záéíóúñü]+|\d+|[.,;:¿?¡!()\[\]{}]'
         tokens = re.findall(patron, texto, re.IGNORECASE)
         return tokens
     

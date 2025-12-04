@@ -17,12 +17,147 @@ PUNTUACION                     ¿
 PALABRA_VALIDA_ESPANOL         tenemos             
 ERROR_ORTOGRAFICO              computadoras        
 PUNTUACION                     ?                   
+PALABRA_VALIDA_ESPANOL         la                  
+ERROR_ORTOGRAFICO              niña                
+ERROR_ORTOGRAFICO              jugo                
+PALABRA_VALIDA_ESPANOL         en                  
+PALABRA_VALIDA_ESPANOL         el                  
+ERROR_ORTOGRAFICO              parke               
+PALABRA_VALIDA_ESPANOL         con                 
+PALABRA_VALIDA_ESPANOL         sus                 
+PALABRA_VALIDA_ESPANOL         amigos              
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         ayer                
+ERROR_ORTOGRAFICO              fuimos              
+PALABRA_VALIDA_ESPANOL         al                  
+ERROR_ORTOGRAFICO              sine                
+PALABRA_VALIDA_ESPANOL         y                   
+ERROR_ORTOGRAFICO              vimos               
+PALABRA_VALIDA_ESPANOL         una                 
+ERROR_ORTOGRAFICO              pelicula            
+PALABRA_VALIDA_ESPANOL         muy                 
+PALABRA_VALIDA_ESPANOL         buena               
+PUNTUACION                     (                   
+ERROR_ORTOGRAFICO              recomendada         
+PUNTUACION                     )                   
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         mi                  
+PALABRA_VALIDA_ESPANOL         hermano             
+PALABRA_VALIDA_ESPANOL         tiene               
+DIGITO                         25                  
+PALABRA_VALIDA_ESPANOL         años                
+PALABRA_VALIDA_ESPANOL         y                   
+ERROR_ORTOGRAFICO              trabaja             
+PALABRA_VALIDA_ESPANOL         en                  
+PALABRA_VALIDA_ESPANOL         una                 
+ERROR_ORTOGRAFICO              oficina             
+PALABRA_VALIDA_ESPANOL         grande              
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         el                  
+ERROR_ORTOGRAFICO              maestro             
+ERROR_ORTOGRAFICO              explico             
+PALABRA_VALIDA_ESPANOL         la                  
+ERROR_ORTOGRAFICO              leccion             
+PALABRA_VALIDA_ESPANOL         pero                
+PALABRA_VALIDA_ESPANOL         algunos             
+ERROR_ORTOGRAFICO              alumnos             
+PALABRA_VALIDA_ESPANOL         no                  
+ERROR_ORTOGRAFICO              entendieron         
+PALABRA_VALIDA_ESPANOL         bien                
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         hace                
+PALABRA_VALIDA_ESPANOL         mucho               
+ERROR_ORTOGRAFICO              calor               
+PALABRA_VALIDA_ESPANOL         en                  
+ERROR_ORTOGRAFICO              verano              
+PALABRA_VALIDA_ESPANOL         y                   
+ERROR_ORTOGRAFICO              frio                
+PALABRA_VALIDA_ESPANOL         en                  
+ERROR_ORTOGRAFICO              imvierno            
+PUNTUACION                     .                   
+PUNTUACION                     ¿                   
+PALABRA_VALIDA_ESPANOL         donde               
+PALABRA_VALIDA_ESPANOL         esta                
+PALABRA_VALIDA_ESPANOL         mi                  
+PALABRA_VALIDA_ESPANOL         libro               
+PALABRA_VALIDA_ESPANOL         de                  
+ERROR_ORTOGRAFICO              matematicas         
+PUNTUACION                     ?                   
+PALABRA_VALIDA_ESPANOL         lo                  
+ERROR_ORTOGRAFICO              deje                
+PALABRA_VALIDA_ESPANOL         en                  
+PALABRA_VALIDA_ESPANOL         la                  
+PALABRA_VALIDA_ESPANOL         mesa                
+PALABRA_VALIDA_ESPANOL         ayer                
+PUNTUACION                     .                   
+ERROR_ORTOGRAFICO              necesitamos         
+ERROR_ORTOGRAFICO              comprar             
+ERROR_ORTOGRAFICO              pan                 
+PUNTUACION                     ,                   
+ERROR_ORTOGRAFICO              leche               
+PALABRA_VALIDA_ESPANOL         y                   
+ERROR_ORTOGRAFICO              frutas              
+ERROR_ORTOGRAFICO              frescas             
+PALABRA_VALIDA_ESPANOL         para                
+PALABRA_VALIDA_ESPANOL         la                  
+PALABRA_VALIDA_ESPANOL         semana              
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         el                  
+PALABRA_VALIDA_ESPANOL         gobierno            
+ERROR_ORTOGRAFICO              anuncio             
+PALABRA_VALIDA_ESPANOL         nuevas              
+PALABRA_VALIDA_ESPANOL         medidas             
+ERROR_ORTOGRAFICO              economicas          
+PALABRA_VALIDA_ESPANOL         para                
+PALABRA_VALIDA_ESPANOL         el                  
+ERROR_ORTOGRAFICO              pais                
+PUNTUACION                     [                   
+PALABRA_VALIDA_ESPANOL         muy                 
+PALABRA_VALIDA_ESPANOL         importantes         
+PUNTUACION                     ]                   
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         la                  
+ERROR_ORTOGRAFICO              tecnologia          
+ERROR_ORTOGRAFICO              avanza              
+ERROR_ORTOGRAFICO              rapidamente         
+PALABRA_VALIDA_ESPANOL         y                   
+ERROR_ORTOGRAFICO              cambia              
+PALABRA_VALIDA_ESPANOL         nuestra             
+PALABRA_VALIDA_ESPANOL         forma               
+PALABRA_VALIDA_ESPANOL         de                  
+PALABRA_VALIDA_ESPANOL         vivir               
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         el                  
+PALABRA_VALIDA_ESPANOL         presidente          
+PUNTUACION                     (                   
+ERROR_ORTOGRAFICO              elegido             
+ERROR_ORTOGRAFICO              democraticamente    
+PUNTUACION                     )                   
+ERROR_ORTOGRAFICO              hablo               
+PALABRA_VALIDA_ESPANOL         sobre               
+PALABRA_VALIDA_ESPANOL         la                  
+ERROR_ORTOGRAFICO              situacion           
+PALABRA_VALIDA_ESPANOL         actual              
+PUNTUACION                     .                   
+PALABRA_VALIDA_ESPANOL         los                 
+ERROR_ORTOGRAFICO              estudiantes         
+PUNTUACION                     {                   
+PALABRA_VALIDA_ESPANOL         de                  
+PALABRA_VALIDA_ESPANOL         todas               
+PALABRA_VALIDA_ESPANOL         las                 
+ERROR_ORTOGRAFICO              edades              
+PUNTUACION                     }                   
+ERROR_ORTOGRAFICO              participaron        
+PALABRA_VALIDA_ESPANOL         en                  
+PALABRA_VALIDA_ESPANOL         el                  
+ERROR_ORTOGRAFICO              evento              
+PUNTUACION                     .                   
 
 ============================================================
 ESTADÍSTICAS:
-  Total de tokens: 13
-  Palabras válidas: 3
-  Errores ortográficos: 6
-  Dígitos: 1
-  Puntuación: 3
+  Total de tokens: 148
+  Palabras válidas: 73
+  Errores ortográficos: 48
+  Dígitos: 2
+  Puntuación: 25
 ============================================================
